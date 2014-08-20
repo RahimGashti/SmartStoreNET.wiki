@@ -1,11 +1,11 @@
-! Index
-
-* [url:System requirements|https://smartstore.codeplex.com/wikipage?title=System%20requirements]
-* [url:How to install|https://smartstore.codeplex.com/wikipage?title=How%20to%20install]
-* [url:How to contribute|https://smartstore.codeplex.com/wikipage?title=How%20to%20contribute]
-* [url:Web API|https://smartstore.codeplex.com/wikipage?title=Introduction]
-** [Introduction]
-** [Prerequisites]
+## Index ##
+- [System requirements](System%20requirements)  
+- [How to install](How%20to%20install)
+- [url:How to contribute|https://smartstore.codeplex.com/wikipage?title=How%20to%20contribute]
+- [url:Web API|https://smartstore.codeplex.com/wikipage?title=Introduction]
+- - [Introduction]
+- - [Prerequisites]
+- 
 ** [The SmartStore.Net Web API in detail]
 ** [HMAC authentication]
 ** [Code examples]
