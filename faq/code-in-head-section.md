@@ -6,4 +6,4 @@ Now just choose the widget zone *head\_html\_tag* and you're done
 
 ![render as widget][render-as-widget]
 
-[render-as-widget]: /images/render-as-widget.png
+[render-as-widget]: images/render-as-widget.png
