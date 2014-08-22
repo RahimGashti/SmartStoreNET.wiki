@@ -22,11 +22,9 @@ The message representation is a concatenation of various informations separated 
 
 **Content-MD5**: The base64 encoded MD5 hash of the HTTP body, so `base64(md5Hash(content))`. For GET requests this fied is empty. The value should be equal to the optional Content-MD5 request header field. For example the MD5 hash for the content
 
-{code:javscript}
-
+```javascript
     {"OrderId":152,"Note":"Hello world!","DisplayToCustomer":false,"CreatedOnUtc":"2013-11-09T11:15:00"}
-
-{code:javscript}
+```
 
 is `lgifXydL3FhffpTIilkwOw==`.
     
@@ -40,8 +38,6 @@ is `lgifXydL3FhffpTIilkwOw==`.
 
 A complete message representation might look like this:
 
-{code:powershell}
-
     post
     lgifXydL3FhffpTIilkwOw==
     application/json, text/javascript, */*
@@ -49,12 +45,11 @@ A complete message representation might look like this:
     2013-11-09T11:42:48.4715986Z
     0c6b33651708eb09c8a8d6036b79d739 
 
-{code:powershell}
-
 ### HMAC signature
 
 The signature is the computed hash of the message representation by using SHA-256 and the user's secret key. Always UTF8 encode the secret key and the message representation while calculating the hash. Example of creating the HMAC signature:
 
+```csharp
     public string CreateSignature(string secretKey, string messageRepresentation)
     {
     	if (string.IsNullOrWhiteSpace(secretKey) || string.IsNullOrWhiteSpace(messageRepresentation))
@@ -71,10 +66,11 @@ The signature is the computed hash of the message representation by using SHA-25
     	}
     	return signature;
     }
+```
 
 The signature is transmitted as a base64 encoded string together with the schema using authorization header field.
 For above message representation and the secret key `3025c89ebaab20b71e0e42744239bf50` the authorization header field is
 
-{code:powershell}
+```
     Authorization: SmNetHmac1 +yvONYvJmQl19omu1uE3HVlQ7afd7Qqkk8DrNrfUbe8=
-{code:powershell}
+```
