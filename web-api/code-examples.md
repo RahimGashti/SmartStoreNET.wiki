@@ -1,5 +1,5 @@
 ## Code examples
-See also [url:this tutorial|http://www.asp.net/web-api/overview/web-api-clients/calling-a-web-api-from-a-net-client] for more information about using the ASP.NET web API client libraries.
+See also [this tutorial] [web-api-tutorial] for more information about using the ASP.NET web API client libraries.
 
 ### Making a GET request
 
@@ -139,7 +139,8 @@ The header looks like:
 As a general rule POST, PUT and PATCH are returning the added or changed record. For example:
 
 ```csharp
-    {  "odata.metadata":"http://localhost:1260/odata/v1/$metadata#OrderNotes/@Element","OrderId":152,"Note":"Hello world!","DisplayToCustomer":false,"CreatedOnUtc":"2013-11-09T11:15:00","Id":692
+    {  
+		"odata.metadata":"http://localhost:1260/odata/v1/$metadata#OrderNotes/@Element","OrderId":152,"Note":"Hello world!","DisplayToCustomer":false,"CreatedOnUtc":"2013-11-09T11:15:00","Id":692
     }
 ```
 
@@ -206,6 +207,7 @@ Dynamic JSON parsing might look like this:
 		string str = string.Format("{0} {1} {2}", customer.Id, customer.CustomerGuid, customer.Email);
 		Debug.WriteLine(str);
 	}
-```csharp
+```
 
 [json]: https://json.codeplex.com/
+[web-api-tutorial]: http://www.asp.net/web-api/overview/web-api-clients/calling-a-web-api-from-a-net-client
