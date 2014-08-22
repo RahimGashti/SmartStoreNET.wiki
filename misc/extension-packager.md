@@ -1,3 +1,5 @@
+## SmartStore.NET Extension Packager
+
 SmartStore.NET plugins and themes can be distributed and installed as NuGet packages.
 
 Plugins are getting installed here **SmartStore.NET->Admin->Configuration->Plugins->Upload Plugin**

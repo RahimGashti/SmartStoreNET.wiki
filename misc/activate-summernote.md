@@ -1,22 +1,18 @@
-## Introduction ##
+## How to activate _Summernote_ HTML Editor ##
 
-The SmartStore.Net Web API allows direct access to the data of an online store. It is build on the most recent technologies Microsoft offers for web based data consuming, the ASP.NET Web API and the OData provider. This documentation gives you an overview of how to build an API client, also known as API consumer. It uses C# code but you can build your consumer in any common programming language. As OData is a standardized protocol there are a lot of [frameworks and toolkits] [frameworks-and-toolkits] available for various platforms.
+[Summernote] [summernote] is a lightweight, "super simple WYSIWYG HTML editor" based on _Bootstrap_. It loads and initializes much faster than the default _TinyMCE_ editor. It also provides sophisticated code editing capabilities thanks to [CodeMirror] [codemirror]** integration.
 
-The ASP.NET Web API is a framework for building web APIs on top of the .NET framework. It uses HTTP as an application protocol (rather than a transport protocol) to return data based on the client requests. The Web API is able to return the data appropriately based on the media type specified with the request. By default it provides JSON and XML based responses.
+If you're willing to sacrifice some *TinyMCE* comfort in favor of speed and better code editing, then *Summernote* is the right tool for you. Since V2 *SmartStore.NET* has built-in support for *Summernote*, but the feature is actually marked as _experimental_, because it is far from being finished at the moment. Once it reaches stable state (V1) we will eventually switch to *Summernote* as the default editor. Until then you have to turn it on _manually_:
 
-The [Open Data Protocol (OData)] [odata] is a standardized web protocol that provides an uniform way to expose, structure, query and manipulate data using REST practices. OData also provides an uniform way to represent metadata about the data, allowing clients to know more about the type system, relationships and structure of the data.
+* _Configuration > Settings > All Settings_
+* Filter the column _Setting Name_ and search for a setting named _adminareasettings.richeditorflavor_ 
+* Change the value _RichEditor_ to *_RichEditor.SummerNote_*
+Now your HTML-Editor should look like this:
 
-----
 
-* [Introduction]
-* [Prerequisites]
-* [The SmartStore.Net Web API in detail]
-* [HMAC authentication]
-* [Code examples]
-* [Working with the product entity]
-* [More examples]
+![Summernote][summernote-image]
 
-----
+[summernote-image]: images/summernote.png
 
-[odata]: http://msopentech.com/odataorg/introduction/
-[frameworks-and-toolkits]: http://msopentech.com/odataorg/libraries/
+[summernote]: http://hackerwins.github.io/summernote
+[codemirror]: http://codemirror.net
