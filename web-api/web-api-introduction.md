@@ -6,17 +6,5 @@ The ASP.NET Web API is a framework for building web APIs on top of the .NET fram
 
 The [Open Data Protocol (OData)] [odata] is a standardized web protocol that provides an uniform way to expose, structure, query and manipulate data using REST practices. OData also provides an uniform way to represent metadata about the data, allowing clients to know more about the type system, relationships and structure of the data.
 
-----
-
-* [Introduction]
-* [Prerequisites]
-* [The SmartStore.Net Web API in detail]
-* [HMAC authentication]
-* [Code examples]
-* [Working with the product entity]
-* [More examples]
-
-----
-
 [odata]: http://msopentech.com/odataorg/introduction/
 [frameworks-and-toolkits]: http://msopentech.com/odataorg/libraries/
