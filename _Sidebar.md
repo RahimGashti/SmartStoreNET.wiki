@@ -20,7 +20,7 @@
 * [How to format an Excel import file?](excel-export-format)
 
 ## Misc ##
-* [Migrations](migrations)
+* [Entity Framework Migrations](migrations)
 * [SmartStore.NET Extension Packager](extension-packager)
 * [How to activate Summernote](activate-summernote)
 * [Developer Shortcuts](dev-shortcuts)
