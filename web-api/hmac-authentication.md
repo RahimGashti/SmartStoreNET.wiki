@@ -20,7 +20,7 @@ The message representation is a concatenation of various informations separated 
 
 **HTTP method**: In lower case. Example: `post`
 
-**Content-MD5**: The base64 encoded MD5 hash of the HTTP body, so `base64(md5Hash(content))`. For GET requests this fied is empty. The value should be equal to the optional Content-MD5 request header field. For example the MD5 hash for the content
+**Content-MD5**: The base64 encoded MD5 hash of the HTTP body, so `base64(md5Hash(content))`. For GET requests this field is empty. The value should be equal to the optional Content-MD5 request header field. For example the MD5 hash for the content
 
 ```javascript
     {"OrderId":152,"Note":"Hello world!","DisplayToCustomer":false,"CreatedOnUtc":"2013-11-09T11:15:00"}
