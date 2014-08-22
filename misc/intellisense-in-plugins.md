@@ -1,22 +1,32 @@
-## Introduction ##
+## How to enable Intellisense in plugin views ##
 
-The SmartStore.Net Web API allows direct access to the data of an online store. It is build on the most recent technologies Microsoft offers for web based data consuming, the ASP.NET Web API and the OData provider. This documentation gives you an overview of how to build an API client, also known as API consumer. It uses C# code but you can build your consumer in any common programming language. As OData is a standardized protocol there are a lot of [frameworks and toolkits] [frameworks-and-toolkits] available for various platforms.
+To get _Intellisense_ within plugin views up and running you have to switch your project configuration to **PluginDev** before editing any view file. This configuration ensures that *all* required dependencies for _Razor_ dynamic compilation get copied into the correct folder (subdirectory _bin\\_ of the plugin project). 
 
-The ASP.NET Web API is a framework for building web APIs on top of the .NET framework. It uses HTTP as an application protocol (rather than a transport protocol) to return data based on the client requests. The Web API is able to return the data appropriately based on the media type specified with the request. By default it provides JSON and XML based responses.
+If you want to enable Intellisense for your _own_ plugin project, you have to add two little code snippets to the _csproj_ project file manually. Just ensure that the project is not loaded in Visual Studio and open the file in a text editor. 
 
-The [Open Data Protocol (OData)] [odata] is a standardized web protocol that provides an uniform way to expose, structure, query and manipulate data using REST practices. OData also provides an uniform way to represent metadata about the data, allowing clients to know more about the type system, relationships and structure of the data.
+Add following snippet to the bottom, right before the closing _Project_ tag:
 
-----
+```xml
+<Import Project="$(SolutionDir)\FixRazorIntellisense.targets" Condition="'$(Configuration)' == 'PluginDev'" />
+```
 
-* [Introduction]
-* [Prerequisites]
-* [The SmartStore.Net Web API in detail]
-* [HMAC authentication]
-* [Code examples]
-* [Working with the product entity]
-* [More examples]
+This specified build file only gets imported when the current configuration is _PluginDev_. It is then responsible for copying all references, regardless of the _CopyLocal_ attribute value.
 
-----
+Another very useful snippet ensures that _CopyLocal_ always defaults to **false**:
 
-[odata]: http://msopentech.com/odataorg/introduction/
-[frameworks-and-toolkits]: http://msopentech.com/odataorg/libraries/
+```xml
+<ItemDefinitionGroup>
+  <Reference>
+    <Private>False</Private>
+  </Reference>
+  <ProjectReference>
+    <Private>False</Private>
+  </ProjectReference>
+</ItemDefinitionGroup>
+```
+
+Place this to the top, right after the opening _Project_ tag.
+
+A bit background info: Visual Studio's default for _CopyLocal_ is **true**, which means that nearly all references get copied to the output directory. This can dramatically slow down the build process. Furthermore: the output directory for plugins is usually _{build}/Plugins/{ThePlugin}_. When the app starts, the dll files within this directory get shadow copied over to a shared bin directory, which already contains most of the referenced files (like the very common _Autofac_ for instance). To prevent this redundancy and disk space waste, you simply suppress this behaviour by defaulting _CopyLocal_ to false.
+
+You could also set this attribute manually of course in the properties window of Visual Studio, but with the next NuGet package update your setting would be resetted. So the better approach is to keep references private by default and only set CopyLocal to true **explicitly**, when the reference is really private (means no other project in the solution references it).

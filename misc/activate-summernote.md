@@ -1,6 +1,6 @@
 ## How to activate _Summernote_ HTML Editor ##
 
-[Summernote] [summernote] is a lightweight, "super simple WYSIWYG HTML editor" based on _Bootstrap_. It loads and initializes much faster than the default _TinyMCE_ editor. It also provides sophisticated code editing capabilities thanks to [CodeMirror] [codemirror]** integration.
+[Summernote] [summernote] is a lightweight, "super simple WYSIWYG HTML editor" based on _Bootstrap_. It loads and initializes much faster than the default _TinyMCE_ editor. It also provides sophisticated code editing capabilities thanks to [CodeMirror] [codemirror] integration.
 
 If you're willing to sacrifice some *TinyMCE* comfort in favor of speed and better code editing, then *Summernote* is the right tool for you. Since V2 *SmartStore.NET* has built-in support for *Summernote*, but the feature is actually marked as _experimental_, because it is far from being finished at the moment. Once it reaches stable state (V1) we will eventually switch to *Summernote* as the default editor. Until then you have to turn it on _manually_:
 
