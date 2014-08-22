@@ -1,4 +1,4 @@
-## Migrations ##
+## Entity Framework Migrations ##
 
 Database updates in SmartStore.NET are done with the migration functionality of the [Entity Framework] [entity-framework]
 
