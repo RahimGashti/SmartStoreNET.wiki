@@ -1,18 +1,14 @@
 ## How to contribute ##
 
-###Follow us
+###Watch us
 
-to stay informed about the latest news and updates of SmartStore.NET just click on the *Follow* button at the top of this page.
-
-###Vote for issues
-
-Have a look at the features other users of SmartStore.NET want to have and vote for the features that are interesting to you too. The more votes an issue has, the more weight it'll get and the earlier we'll implement it.
+to stay informed about the latest news and updates of SmartStore.NET just click on the *Watch* button at the top of this page.
 
 ###Write an issue
 
 If you stumble across an error, have got an improvement suggestion or a feature request feel free to write an issue to get us informed about what's on your mind.
 
-####**How to write issues
+####How to write issues
 
 Before you write an issue please perform a quick search and have a look if your concern was already issued. In this case you can also vote for this issue. Basically there are two different categories of issues: **bugs** and **feature requests**.
 
@@ -20,9 +16,9 @@ A **bug** should always be reproducible. When reporting it, please list every st
 
 A **feature request** should always be born out of a need. To understand the request best you should start by describing this need. Then you should also bring up one (or more) possible solutions (of course only in words not in code, as we're talking about issues here ;-) Don't be afraid to add any photo composition which could help us to understand the solution you're describing.
 
-###Participate in discussions
+###Participate in discussions in our forum
 
-Please keep in mind issues are only meant to get us informed about aspects that we need to know. If you have questions or problems and aren't sure where it belongs to please rather start a discussion than open a new issue. When we consider it to be an issue we will very easily transform the discussion into an issue without the need of you having to interact.
+Please keep in mind issues are only meant to get us informed about aspects that we need to know. If you have questions or problems and aren't sure where it belongs to, please rather start a discussion in [our forum](http://community.smartstore.com/index.php?/forum/85-smartstorenet-english/&k=880ea6a14ea49e853634fbdc5015a024&setlanguage=1&cal_id=&langid=1) than open a new issue. When we consider it to be an issue we will create an issue or advise you to create an issue.
 
 ###Contribute
 
