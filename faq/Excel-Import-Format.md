@@ -92,3 +92,17 @@ BundlePerItemShoppingCart
 BundleItemSkus
 ```
 
+Localized resources can be imported for product names, description and full description. 
+
+```powershell
+Name[en]
+ShortDescription[en]
+FullDescription[en]
+Name[de]
+ShortDescription[de]
+FullDescription[de]
+etc.
+```
+
+The language code within the brackets have to match the SEO code of a language that's activated in the shop.
+

@@ -17,7 +17,7 @@
 ## FAQ ##
 * [Why do I get "We're sorry, an internal error has occurred"](internal-error)
 * [How to add code to the head section of my page](code-in-head-section)
-* [How to format an Excel import file?](excel-export-format)
+* [How to format an Excel import file?](excel-import-format)
 
 ## Misc ##
 * [Entity Framework Migrations](migrations)
