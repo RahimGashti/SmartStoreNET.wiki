@@ -25,3 +25,6 @@
 * [How to activate Summernote](activate-summernote)
 * [Developer Shortcuts](dev-shortcuts)
 * [How to enable Intellisense in plugin views](intellisense-in-plugins)
+
+## Tutorials ##
+* [How to write a Theme](How-to-write-a-Theme)
