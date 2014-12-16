@@ -12,24 +12,26 @@
 
 The file *theme.config* is the most important file of a theme. Here you can configure the basic values like *title*, *author* or *version*. Also you can declare variables that can be configured by the user.
 
-    <Theme 
-		baseTheme="Alpha" 
-		title="Alpha Sample" 
-		previewText="The 'Alpha Sample' shop theme." 
-		author="My Company" 
-		version="1.0">
-		<Vars>
-			<Var name="SiteBackground" type="Color">#E8F5E9</Var>
-			<Var name="BaseFontSize" type="String">14px</Var>
-			<Var name="ShopBarLabel" type="Select#ShopBarLabels">label</Var>
-		</Vars>
-		<Selects>
-		    <Select id="ShopBarLabels">
+```xml
+<Theme 
+	baseTheme="Alpha" 
+	title="Alpha Sample" 
+	previewText="The 'Alpha Sample' shop theme." 
+	author="My Company" 
+	version="1.0">
+	<Vars>
+		<Var name="SiteBackground" type="Color">#E8F5E9</Var>
+		<Var name="BaseFontSize" type="String">14px</Var>
+		<Var name="ShopBarLabel" type="Select#ShopBarLabels">label</Var>
+	</Vars>
+	<Selects>
+		<Select id="ShopBarLabels">
 		      <Option>label</Option>
 		      <Option>label-primary</Option>
-		    </Select>
-		<Selects>
-	</Theme>
+		</Select>
+	<Selects>
+</Theme>
+```
 
 ### Attributes of the Theme-Node ###
 
@@ -45,47 +47,54 @@ Before you start a design from scratch you can also derive everything from a bas
 
 We've structured our css files very granular in regard of this. So you always just need to overwrite small parts in order to change a certain area. But sometimes you just want to change or add a line. In this case we recommend to use the file `user.less` to overwrite other css declarations. This is an empty file that gets rendered at last so it's declarations have the highest priority. When you work like this you can update your base theme without problems to a higher version. You have the latest code  and your changes remain as they were before.
 
-You can also derive your theme from a theme that was itself derived from another thanks to multi-level inheritance. The inheritance is determined by a lookup hierachy based on the filesystem.       
+You can also derive your theme from a theme that was itself derived from another thanks to multi-level inheritance. The SmartStore.NET theme engine tries to locate the actual physical file by looking up all corrsponding pathes in the hierarchy chain.      
 
-If you want to alter just some lines in a particular css file you can also import the css file of one of the parent themes and add your lines to it. This way your theme keeps up to date with the current code and you changes also remain.
+If you want to alter just some lines in a particular css file you can also import the css file of one of the parent themes and add your lines to it. This way your theme keeps up to date with the current code and your changes also remain intact.
 
-    
-    @import "../../Alpha/Content/blocks.less?explicit";
+```css
+/*
+    The 'explicit' query at the end is extremely important here,
+    as it forces the theme engine to load the referenced file explicitly
+    without looping through the hierarchy chain (beginning with the current theme)
+*/
+@import "../../Alpha/Content/blocks.less?explicit";
 
-    .block.block-bordered .block-title a {
-    	color: #fff;
-    }
-
-
+.block.block-bordered .block-title a {
+    color: #fff;
+}
+```
 
 ### Theme variables ###
 
-You can determine your own variables within the variables node in the *theme.config* file. These variables can be used within your css. There are 5 different variable types as listed below:
+You can define your own variables within the `variables` node in the *theme.config* file. These variables can be used within your css. There are 5 different variable types as listed below:
 
-- **Select**: any value defined within a corresponding selection. The `type` attribute `select` always has to refer to the `id` of a `select` node (see example above). Variable type and select id are seperated by a #     
-- **String**: string value 
-- **Color**: hexadecimal color value 
-- **Boolean**: boolean value (true or false)
-- **Number**: integer value (e.g.: 1, 2, 1024)
+- `Select`: any value defined within a corresponding selection. The `type` attribute of `select` always has to refer to the `id` of a `select` node (see example above). Variable type and select id are seperated by a #     
+- `String`: string value 
+- `Color`: hexadecimal color value 
+- `Boolean`: boolean value (true or false)
+- `Number`: integer value (e.g.: 1, 2, 1024)
 
-The file **ConfigureTheme.cshtml** has to be placed in the directory `Views\Shared`. It's purpose is to provide an administration area for your theme. It is optional as long as you derive from a base theme. You only have to create it when you need new theme-specific variables. To add an editor for the variables that are defined in your theme.config you simply add the following code for every variable you have determined.
+The file **ConfigureTheme.cshtml** has to be placed in the directory `Views\Shared`. It's purpose is to provide an administration area for your theme. It is optional as long as you derive from a base theme. You only have to create it when you defined new theme-specific variables. To add an editor for the variables that are defined in your theme.config you simply add the following code for every variable you have determined.
 
-    @ThemeVarEditor("MyVariable")
+```c#
+@ThemeVarEditor("MyVariable")
+```   
 
 This code will automatically render an editor depending on the variable type. 
 
-- **Select**: Select-Box
-- **String**: Textbox 
-- **Color**: Color-Picker
-- **Boolean**: Selectbox (with the values true or false)
-- **Number**: Textbox
+- `Select`: Select-Box
+- `String`: Textbox 
+- `Color`: Color-Picker
+- `Boolean`: Selectbox (with the values true or false)
+- `Number`: Textbox
 
 Once you've defined your variables you can use them in css like this:
- 
-	body {
-    	background: @var_MyVariable;
-	} 
 
+```css
+body {
+    background: @var_MyVariable;
+} 
+```
 
 ## preview.png ##
 
@@ -103,9 +112,11 @@ When you want to restructure the HTML structure you need to have a look in the `
 
 Should you need own resources for your theme you can reference them in `Views/Shared/Head.cshtml` as follows.
 
-    Html.AppendCssFileParts(false, "~/Themes/MyTheme/Content/mylessfile.less");
-	Html.AppendCssFileParts(false, "~/Themes/MyTheme/Content/mycssfile.less");
-    Html.AppendScriptParts(false, "~/Themes/MyTheme/Scripts/myscriptfile.js");
+```c#
+Html.AppendCssFileParts(false, "~/Themes/MyTheme/Content/mylessfile.less");
+Html.AppendCssFileParts(false, "~/Themes/MyTheme/Content/mycssfile.less");
+Html.AppendScriptParts(false, "~/Themes/MyTheme/Scripts/myscriptfile.js");
+```
 
 ## Components ##
 
