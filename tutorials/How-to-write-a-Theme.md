@@ -123,7 +123,7 @@ Html.AppendScriptParts(false, "~/Themes/MyTheme/Scripts/myscriptfile.js");
 To package a theme so it can be installed by SmartStore.NET you open the **SmartStore Packager**
 `src\Tools\SmartStore.Packager\bin\Debug\SmartStore.Packager.exe`
 
-The root path is you `SmartStore.Web` project which contains your theme. After entering this path you can read the extensions that are included within. Then you just choose your theme and an output path and click on `Create package`
+The root path is your `SmartStore.Web` project which contains your theme. After entering this path you can read the extensions that are included within. Then you just choose your theme and an output path and click on `Create package`
 
 ## Components ##
 
