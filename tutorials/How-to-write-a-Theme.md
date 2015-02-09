@@ -45,7 +45,9 @@ The file *theme.config* is the most important file of a theme. Here you can conf
 
 Before you start a design from scratch you can also derive everything from a base theme and just alter the parts of it that you don't like. Therefore you just need to determine a base theme within the **baseTheme** attribute in the *theme.config*
 
-We've structured our css files very granular in regard of this. So you always just need to overwrite small parts in order to change a certain area. But sometimes you just want to change or add a line. In this case we recommend to use the file `user.less` to overwrite other css declarations. This is an empty file that gets rendered at last so it's declarations have the highest priority. When you work like this you can update your base theme without problems to a higher version. You have the latest code  and your changes remain as they were before.
+We've structured our css files very granular in regard of this. So you always just need to overwrite small parts in order to change a certain area. But sometimes you just want to change or add a line. In this case we recommend to use the file `custom.less` to overwrite other css declarations. This is an empty file that gets rendered at last so it's declarations have the highest priority. When you work like this you can update your base theme to a higher version without any problems. You have the latest code and your changes remain as they were before the update.
+
+As the file `custom.less` is determined to be edited for theme developers the file `user.less` is there to be edited by shop admins. 
 
 You can also derive your theme from a theme that was itself derived from another thanks to multi-level inheritance. The SmartStore.NET theme engine tries to locate the actual physical file by looking up all corrsponding pathes in the hierarchy chain.      
 
