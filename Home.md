@@ -16,6 +16,7 @@
 * [Why do I get "We're sorry, an internal error has occurred"](internal-error)
 * [How to add code to the head section of my page](code-in-head-section)
 * [How to format an Excel import file?](excel-import-format)
+* [How to add my own links to shop menus?](link-custom-pages)
 
 ## Misc ##
 * [Migrations](migrations)
