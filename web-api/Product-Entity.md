@@ -86,6 +86,7 @@ The response is always a JSON formatted composite model with following propertie
 - **ImageUrl**: The Url of the default size image.
 - **ThumbImageUrl**: The Url of the thumbnail image.
 - **FullSizeImageUrl**: The Url of the full size image.
+- **ContentDisposition**: Raw custom parameters of the content-disposition multipart header.
 - **Picture**: The picture entity. Can be null.
 
 Image uploading could be a resource intensive process. It is recommended to use the async and await syntax (.NET framework 4.5), a continuation task (.NET framework 4.0) or any other parallel asynchronous mechanism targeting payload efficiency.
