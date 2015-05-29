@@ -88,3 +88,37 @@ Checks the state of a license. This method is an overload of `LicenseChecker.Che
 /// <returns>Licensing state</returns>
 public static LicensingState CheckState(string systemName, string url = null)
 ```
+
+Typically you check the state of the license when you do not need or want any output or you want to circumsize the output.
+
+## Usage Scenario
+Imagine you have developed a plugin to communicate with an ERP system. Imagine furthermore your plugin transmits data to a webservice whenever an order is placed in your shop and consumes another webservice to keep your product data up-to-date. If you decide to allow the product data to be updated completely in the demo mode of your plugin, it may be sufficient for the plugin user to import the product data once. So you should circumvent this and interupt the routine that's responsible for updating product data after a certain amount of products were updated. Therefore you would use the `CheckState()` method, check whether the state is _Demo_ and leave the routine (see code example 1). This way the user can see a demonstration of the actual function without getting the whole pie. Order events should of course be processed and transmitted to the ERP system completely for demonstration purposes as it's way too difficult to keep track of the number of processed orders. But when the demonstration period is over no more orders should be processed. Therefore you would use the `CheckState()` method, check whether the state is _Unlicensed_ and leave the event (see code example 2).
+
+```c#
+private void ProcessProducts()
+{
+    bool isDemo = LicenseChecker.CheckState("MyCompany.MyPlugin") == LicensingState.Demo;
+	...
+	if (isDemo) {
+		// leave after 5 products if plugin is in demo mode
+		products = products.Take(5);
+	}
+	foreach (var product in products)
+	{
+		UpdateProduct(product);
+	}
+	...
+```
+
+```c#
+public class EventConsumer : IConsumer<EntityInserted<Order>>
+{
+	public void HandleEvent(EntityInserted<Order> eventMessage)
+	{
+		if (LicenseChecker.CheckState("MyCompany.MyPlugin") == LicensingState.Unlicensed)
+			return;
+		...
+```
+
+### LicenseChecker.Check
+The main method to check the state of a license. Returns a `LicenseCheckerResult` object with various information about the status check. If you need a stringified version of the result (german and english localization supported) call the `ToString()` method of the returned object. 
