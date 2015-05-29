@@ -1,0 +1,4 @@
+If you are offering your plugin on the [SmartStore Community Marketplace](http://community.smartstore.com/index.php?/files/) you can easily make it licensable. If a plugin is licensable it will behave as follows:
+* A shop administrator can use your plugin for free for 30 days (demonstration mode). After this period the plugin has to be licensed.
+* A shop administrator receives a license key after purchasing the plugin on the SmartStore Marketplace. To activate the license key it has to be entered in the SmartStore.NET backend (Plugins > Manage Plugins). A key is only valid for the IP address that originally activated it.
+* The license status is periodically checked to ensure that nobody is misusing your plugin.
