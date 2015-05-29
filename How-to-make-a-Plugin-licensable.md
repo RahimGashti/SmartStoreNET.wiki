@@ -8,3 +8,22 @@ The following steps are necessary to make a plugin licensable:
 1. Add a reference of `lib\SmartStore.Licensing\SmartStore.Licensing.dll` to your plugin.
 2. Open your main plugin class (typically derived from one of the base plugin classes: `BasePlugin` or just `IPlugin`). Decorate it with the LicensableModule attribute.
 3. Decorate your controllers or action methods with the LicenseRequired filter attribute or, alternatively call `LicenseChecker.Check[State]()` in your code.
+
+## The LicensableModule Attribute
+The attribute is intended to mark a plugin as a licensed piece of code where the user has to enter a license key that has to be activated. 
+
+```c#
+[AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
+public class LicensableModuleAttribute : Attribute
+{
+	/// <summary>
+	/// Whether one license (key) is valid for all stores. Otherwise a new key is required for each store.
+	/// </summary>
+	public bool HasSingleLicenseForAllStores { get; set; }	
+}
+```
+
+## The LicenseRequired Filter Attribute
+You can decorate either a whole controller class or just a single action method with the `LicenseRequired` attribute. This attribute internally calls `LicenseChecker.Check()` right before your action gets processed to get a chance to block it's execution. If the license isn't valid, the `LicenseRequiredView` will be rendered by default, which you can override by setting the property `ViewName` on the attribute. Alternatively you could also just display a notification for which you can use the properties `NotifyOnly`, `NotificationMessage` and `NotificationMessageType`. Ajax requests will be recognized automatically and a suitable response will be generated according to the negotiated content type (either JSON or HTML).
+
+If you want to block certain methods or even your whole plugin when it is in demo mode, you need to set the property `BlockDemo` to _True_, otherwise everything will be accessible in the demo mode as the value of `BlockDemo` is _False_ by default.
