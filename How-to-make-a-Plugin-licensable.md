@@ -27,3 +27,64 @@ public class LicensableModuleAttribute : Attribute
 You can decorate either a whole controller class or just a single action method with the `LicenseRequired` attribute. This attribute internally calls `LicenseChecker.Check()` right before your action gets processed to get a chance to block it's execution. If the license isn't valid, the `LicenseRequiredView` will be rendered by default, which you can override by setting the property `ViewName` on the attribute. Alternatively you could also just display a notification for which you can use the properties `NotifyOnly`, `NotificationMessage` and `NotificationMessageType`. Ajax requests will be recognized automatically and a suitable response will be generated according to the negotiated content type (either JSON or HTML).
 
 If you want to block certain methods or even your whole plugin when it is in demo mode, you need to set the property `BlockDemo` to _True_, otherwise everything will be accessible in the demo mode as the value of `BlockDemo` is _False_ by default.
+
+```c#
+[AttributeUsage(AttributeTargets.Method | AttributeTargets.Class, Inherited = true, AllowMultiple = true)]
+public class LicenseRequiredAttribute : ActionFilterAttribute
+{
+	/// <summary>
+	/// Plugin system name
+	/// </summary>
+	public string PluginSystemName { get; set; }
+
+	/// <summary>
+	/// Name of layout view for "License Required" message. "~/Views/Shared/_ColumnsOne.cshtml" by default.
+	/// </summary>
+	public string MasterName { get; set; }
+
+
+	/// <summary>
+	/// Name of view for "License Required" message. "LicenseRequired" by default.
+	/// </summary>
+	public string ViewName { get; set; }
+
+	/// <summary>
+	/// Whether to render an empty result if the plugin is in an unlicensed state.
+	/// </summary>
+	public bool EmptyResultWhenUnlicensed { get; set; }
+
+	/// <summary>
+	/// Whether to block the request if license is in demo mode.
+	/// </summary>
+	public bool BlockDemo { get; set; }
+
+	/// <summary>
+	/// Whether to only output a notification message and not to replace the action result.
+	/// </summary>
+	public bool NotifyOnly { get; set; }
+
+	/// <summary>
+	/// A message to output if the plugin is in an unlicensed state.
+	/// </summary>
+	public string NotificationMessage { get; set; }
+
+	/// <summary>
+	/// The type of a notification message. Default is 'error'.
+	/// </summary>
+	public string NotificationMessageType { get; set; }
+	...
+```
+
+## The License Checker
+The license checker is a set of static functions for license validation within `SmartStore.Licensing.dll`. As a plugin developer you probably get in situations where you want to explicitly check the license status and that's where the license checker enters the equation. Please always provide the system name of the plugin and not the system name of a provider.
+
+### LicenseChecker.CheckState
+Checks the state of a license. This method is an overload of `LicenseChecker.Check` method. Available states (return values) are _Unlicensed_, _Demo_ and _Licensed_. 
+
+```c#
+/// Checks the state of a license. Fails if the request is sent from a different IP address than the one that activated the license.
+/// <param name="systemName">Plugin system name</param>
+/// <param name="url">Absolute URL</param>
+/// <returns>Licensing state</returns>
+public static LicensingState CheckState(string systemName, string url = null)
+```
