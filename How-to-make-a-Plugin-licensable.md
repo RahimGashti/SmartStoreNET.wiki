@@ -91,6 +91,26 @@ public static LicensingState CheckState(string systemName, string url = null)
 
 Typically you check the state of the license when you do not need or want any output or you want to circumsize the output.
 
+### LicenseChecker.Check
+The main method to check the state of a license. Returns a `LicenseCheckerResult` object with various information about the status check. If you need a stringified version of the result (german and english localization supported) call the `ToString()` method of the returned object. 
+
+```c#
+/// Checks the state of a license. Fails if the request is send from a different IP address than the one that activated the license.</summary>
+/// <param name="systemName">Plugin system name</param>
+/// <param name="url">Absolute URL</param>
+/// <returns>Result of the operation</returns>
+public static LicenseCheckerResult Check(string systemName, string url = null)
+```
+
+```c#
+var result = LicenseChecker.Check("MyCompany.MyExtraordinaryPlugin");
+if (result.State == LicensingState.Unlicensed)
+{
+    // has no active license, thus not allowed to use my plugin
+    string outputMessage = result.ToString().Replace("\r\n", "<br />");
+    ...
+```
+
 ## Usage Scenario
 Imagine you have developed a plugin to communicate with an ERP system. Imagine furthermore your plugin transmits data to a webservice whenever an order is placed in your shop and consumes another webservice to keep your product data up-to-date. If you decide to allow the product data to be updated completely in the demo mode of your plugin, it may be sufficient for the plugin user to import the product data once. So you should circumvent this and interupt the routine that's responsible for updating product data after a certain amount of products were updated. Therefore you would use the `CheckState()` method, check whether the state is _Demo_ and leave the routine (see code example 1). This way the user can see a demonstration of the actual function without getting the whole pie. Order events should of course be processed and transmitted to the ERP system completely for demonstration purposes as it's way too difficult to keep track of the number of processed orders. But when the demonstration period is over no more orders should be processed. Therefore you would use the `CheckState()` method, check whether the state is _Unlicensed_ and leave the event (see code example 2).
 
@@ -120,5 +140,47 @@ public class EventConsumer : IConsumer<EntityInserted<Order>>
 		...
 ```
 
-### LicenseChecker.Check
-The main method to check the state of a license. Returns a `LicenseCheckerResult` object with various information about the status check. If you need a stringified version of the result (german and english localization supported) call the `ToString()` method of the returned object. 
+## Examples and Special Cases
+`LicenseChecker.CheckState()` and `LicenseChecker.Check()` are checking the license state against the current request URL or as a fallback against the current store URL (if there is no HTTP request object, usually the case in background tasks). The second parameter of these methods allows you to provide a different URL. Best example for that case are the promotion feed plugins. These plugins automatically create a feed file for each store (in a multistore installation) within a background task. The creation of the feed file should be skipped if there is no active license for that particular store.
+
+```c#
+public void CreateFeed(TaskExecutionContext context)
+{
+    // fileCreation is of type FeedFileCreationContext (see Framework\Plugins\FeedPluginCore.cs)
+    Helper.StartCreatingFeeds(fileCreation =>
+    {
+        // fileCreation.Store is an instance of the store entity
+        var result = LicenseChecker.Check(Helper.SystemName, fileCreation.Store.Url);
+        if (result.State == LicensingState.Unlicensed)
+        {
+            // log the status check result into the log file and skip processing
+            fileCreation.Logger.Error(result.ToString());
+            return true;
+        }
+        ... create the feed file
+        return true;
+    });
+}
+```
+
+A payment plugin can additionally hide its payment methods in checkout if there is no active license. To do so you must override the `PaymentMethodBase.IsActive` property. 
+
+```c#
+public override bool IsActive
+{
+    get
+    {
+        try
+        {
+            var result = LicenseChecker.CheckState("MyCompany.MyExtraordinaryPlugin");
+            return (result != LicensingState.Unlicensed);
+        }
+        catch (Exception exc)
+        {
+            // _logger is an instance of ILogger
+            _logger.InsertLog(LogLevel.Error, exc.Message, exc.ToString());
+        }
+        return true;
+    }
+}
+```
