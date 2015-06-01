@@ -7,7 +7,7 @@ The following steps are necessary to make a plugin licensable:
 
 1. Add a reference to `lib\SmartStore.Licensing\SmartStore.Licensing.dll` in your plugin project.
 2. Open your main plugin class (typically derived from one of the base plugin classes: `BasePlugin` or just `IPlugin`). Decorate it with the LicensableModule attribute.
-3. Decorate your controllers or action methods with the LicenseRequired filter attribute or, alternatively call `LicenseChecker.Check[State]()` in your code.
+3. Decorate your controllers or action methods with the `LicenseRequired` filter attribute or, alternatively call `LicenseChecker.Check[State]()` in your code.
 
 ## The LicensableModule Attribute
 The attribute is intended to mark a plugin as a licensed piece of code where the user has to enter a license key that has to be activated. 
