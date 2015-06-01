@@ -29,3 +29,4 @@
 
 ## Tutorials ##
 * [How to write a Theme](How-to-write-a-Theme)
+* [How to make a Plugin licensable](How-to-make-a-Plugin-licensable)
