@@ -1,4 +1,4 @@
-## System requirements ##
+## نیازمندی های سیستم ##
 
 * IIS 7+
 * ASP.NET 4.5
